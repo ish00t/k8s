@@ -24,7 +24,6 @@ spec:
         - containerPort: 4466
 
         securityContext:
-          runAsNonRoot: true
           allowPrivilegeEscalation: false
 
           capabilities:
