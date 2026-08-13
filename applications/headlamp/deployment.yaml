@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: headlamp
+  namespace: headlamp
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: headlamp
+
+  template:
+    metadata:
+      labels:
+        app: headlamp
+
+    spec:
+      containers:
+      - name: headlamp
+        image: ghcr.io/headlamp-k8s/headlamp:v0.35.0
+
+        ports:
+        - containerPort: 4466
+
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+
+          capabilities:
+            drop:
+              - ALL
+
+          seccompProfile:
+            type: RuntimeDefault
